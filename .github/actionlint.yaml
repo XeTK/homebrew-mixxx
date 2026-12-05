@@ -4,3 +4,8 @@ self-hosted-runner:
   labels:
     - nixos
     - nixos-deploy
+paths:
+  .gitea/workflows/security.yml:
+    ignore:
+      # Gitea resolves a full URL in `uses:`; actionlint only knows GitHub's owner/repo form.
+      - 'specifying action "https://gitea\.xetk\.co\.uk/.+" in invalid format'
