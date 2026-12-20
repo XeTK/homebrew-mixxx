@@ -39,8 +39,8 @@ jobs:
         run: |
           set -euo pipefail
           feed=https://mixxx.xetk.co.uk/updates
-          curl -fsS --max-time 30 -o "$RUNNER_TEMP/latest.json" "$feed/latest.json"
-          curl -fsS --max-time 30 -o "$RUNNER_TEMP/latest.json.minisig" "$feed/latest.json.minisig"
+          nix develop --command curl -fsS --max-time 30 -o "$RUNNER_TEMP/latest.json" "$feed/latest.json"
+          nix develop --command curl -fsS --max-time 30 -o "$RUNNER_TEMP/latest.json.minisig" "$feed/latest.json.minisig"
 
       - name: Regenerate the cask
         id: cask
