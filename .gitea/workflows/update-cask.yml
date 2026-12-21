@@ -39,8 +39,9 @@ jobs:
         run: |
           set -euo pipefail
           feed=https://mixxx.xetk.co.uk/updates
-          nix develop --command curl -fsS --max-time 30 -o "$RUNNER_TEMP/latest.json" "$feed/latest.json"
-          nix develop --command curl -fsS --max-time 30 -o "$RUNNER_TEMP/latest.json.minisig" "$feed/latest.json.minisig"
+          for f in latest.json latest.json.minisig; do
+            nix develop --command curl -fsS --max-time 30 -o "$RUNNER_TEMP/$f" "$feed/$f"
+          done
 
       - name: Regenerate the cask
         id: cask
@@ -57,6 +58,8 @@ jobs:
       - name: Commit to main
         id: commit
         if: steps.cask.outputs.result == 'changed'
+        # The runner PATH has no sed/git; run the step inside the devShell.
+        shell: nix develop --command bash --noprofile --norc -eo pipefail {0}
         run: |
           set -euo pipefail
           version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/mixxx-fork.rb)"
