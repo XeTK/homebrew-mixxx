@@ -20,7 +20,8 @@ to `main` and mirrors to GitHub (see `docs/decisions/0004-*`). Don't edit the ca
 by hand; change the template in `tools/update_cask.py`.
 
 - The cask is named `mixxx-fork` because `mixxx` is taken by the official cask, and
-  it conflicts with that cask (both install `Mixxx.app`).
+  it conflicts with that cask (both use the same settings and library). It installs
+  `Tenji.app`, the app's name since build 54894.
 - The macOS build is **ad-hoc signed and not notarized**, and arm64 only. macOS
   blocks the first launch: open it once, then choose Open Anyway in System Settings
   \> Privacy & Security (the cask's caveats say so too).

@@ -78,7 +78,7 @@ class RenderTest(unittest.TestCase):
             '  url "https://mixxx.xetk.co.uk/updates/mixxx-b#{version.csv.second}-macos-arm64.dmg"\n',
             cask)
         self.assertIn('"#{json["version"]},#{json["build"]}"', cask)
-        self.assertIn('  app "Mixxx.app"\n', cask)
+        self.assertIn('  app "Tenji.app"\n', cask)
 
     @unittest.skipUnless(shutil.which("ruby"), "ruby not on PATH")
     def test_cask_is_valid_ruby(self):
