@@ -20,12 +20,12 @@ cask "mixxx-fork" do
   depends_on arch: :arm64
   depends_on :macos
 
-  app "Mixxx.app"
+  app "Tenji.app"
 
   caveats <<~EOS
     This build is not notarized, so macOS blocks its first launch. Open it
     once, then choose Open Anyway in System Settings > Privacy & Security, or:
-      xattr -dr com.apple.quarantine /Applications/Mixxx.app
+      xattr -dr com.apple.quarantine /Applications/Tenji.app
 
     It shares its settings and library with official Mixxx; don't run both
     at once.
